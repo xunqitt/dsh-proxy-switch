@@ -1,0 +1,67 @@
+diff --git a/lib/fetch_provider.js b/lib/fetch_provider.js
+index c84566d..c4a71ac 100644
+--- a/lib/fetch_provider.js
++++ b/lib/fetch_provider.js
+@@ -16,7 +16,7 @@ import { callDeepSeekFetch, callExa, callFirecrawl, callCrawl4ai, callParallel,
+ import { isDomainBlocked } from "./domain_filter.js";
+ import { stripLoneSurrogates } from "./safe_text.js";
+ import { assertPublicUrl, makeSafeLookup } from "./ssrf.js";
+-import { agentForUrl, proxyForTarget, describeFetchProxy } from "./proxy.js";
++import { agentForUrl, proxyForTarget, describeFetchProxy, withFetchRoute } from "./proxy.js";
+ import { extractMainHtml } from "./html_extract.js";
+ import { createBrowserGuardProxy, browserGuardProxyArgs } from "./browser_guard.js";
+ 
+@@ -605,6 +605,7 @@ export function createFetchProvider({
+   const proxyAgents = new Map();
+   return {
+     id: "fs-quality-fetch",
++    withFetchRoute,
+     /** 廉价本地可用性检查（seam 契约要求，禁止网络调用）。 */
+     available() { return true; },
+     async fetch(request, signal) {
+diff --git a/lib/proxy.js b/lib/proxy.js
+index 014f575..52f2171 100644
+--- a/lib/proxy.js
++++ b/lib/proxy.js
+@@ -17,6 +17,12 @@
+  * keeps validating every hop itself before the tunnel is opened.
+  */
+ import http from "node:http";
++import { AsyncLocalStorage } from 'node:async_hooks';
++const routes = new AsyncLocalStorage();
++export function withFetchRoute(proxy, report, task) {
++  if (proxy !== '' && !['http:', 'https:'].includes(new URL(proxy).protocol)) throw new Error('Unsupported proxy protocol');
++  return routes.run({proxy, report}, task);
++}
+ import https from "node:https";
+ import tls from "node:tls";
+ 
+@@ -100,6 +106,8 @@ export function fetchProxyProblem() {
+ /** 抓取层实际使用的代理：显式配置优先，其次环境变量。 */
+ export function readFetchProxy(env = process.env) {
+   const settings = readProxyEnv(env);
++  const route = routes.getStore();
++  if (route) return { ...settings, http: route.proxy, https: route.proxy };
+   if (configuredFetchProxy === "") return settings;
+   return { ...settings, http: configuredFetchProxy, https: configuredFetchProxy };
+ }
+@@ -279,6 +287,7 @@ export class HttpTunnelAgent extends http.Agent {
+  */
+ export function agentForUrl(rawUrl, { settings = readFetchProxy(), cache = new Map() } = {}) {
+   const proxyUrl = proxyForTarget(rawUrl, settings);
++  routes.getStore()?.report(proxyUrl ? 'forward' : 'direct');
+   if (!proxyUrl) return null;
+   const secure = new URL(String(rawUrl)).protocol !== "http:";
+   const key = secure ? proxyUrl : "http+" + proxyUrl;
+diff --git a/package.json b/package.json
+index 7ce5f8c..58dd52b 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "dsh-free-search",
+-  "version": "1.3.7",
++  "version": "1.3.7-xunqitt.1",
+   "packageManager": "pnpm@11.21.0",
+   "description": "Free web search for DeepSeek Harness: 36 built-in engines (18 keyless + 18 keyed) plus 10 optional extension engines (brave, outcrawl, tinyfish, jina, baidu, kimi, aliyun, openai, gemini, claude), with auto routing, fallback, toolbox mode, web settings UI, in-plugin update migration and a standalone stdio MCP server.",
+   "type": "module",

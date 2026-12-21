@@ -928,6 +928,8 @@ window.__ModuleLoader__.load({
           if (mode === 'auto') heroSub = probing ? t.subAutoChecking : reachable === true ? t.subAutoOnline : t.subAutoOffline
           else heroSub = mode === 'forward' ? t.subPinnedForward : t.subPinnedDirect
           if (state.provider?.id === 'fs-quality-fetch') heroSub += ' · Free Search'
+          if (state.provider?.lastRoute) heroSub += ' · 最近选路：' + (state.provider.lastRoute === 'forward' ? '代理' : '直连')
+          if (state.provider?.routeMismatch) heroSub += ' ⚠ 与预期不同，请检查 NO_PROXY'
         }
 
         const track = trackOf(state, error, route, probing)
