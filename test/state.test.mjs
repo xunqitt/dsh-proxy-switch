@@ -164,6 +164,7 @@ test("normalizeState understands scope and repairs an unknown one", () => {
 });
 
 test("state.json is written 0600 and its directory 0700", async (t) => {
+  if (process.platform === "win32") return t.skip("POSIX permission bits unavailable on Windows");
   const home = await mkdtemp(join(tmpdir(), "dsh-proxy-switch-state-"));
   t.after(() => rm(home, { recursive: true, force: true }));
   await saveState(home, { ...DEFAULT_STATE, mode: "forward" });
@@ -203,10 +204,11 @@ test("two same-millisecond saves use distinct temp files and both succeed", asyn
   }
   const parsed = JSON.parse(await readFile(statePath(home), "utf8"));
   assert.ok(parsed.mode === "forward" || parsed.mode === "direct");
-  assert.equal((await stat(statePath(home))).mode & 0o777, 0o600);
+  if (process.platform !== "win32") assert.equal((await stat(statePath(home))).mode & 0o777, 0o600);
 });
 
 test("F16: loading repairs a 0755 directory and a 0644 state file before reading it", async (t) => {
+  if (process.platform === "win32") return t.skip("POSIX permission bits unavailable on Windows");
   const home = await mkdtemp(join(tmpdir(), "dsh-proxy-switch-state-"));
   t.after(() => rm(home, { recursive: true, force: true }));
   const dir = join(home, "storages", "dsh-proxy-switch");
@@ -245,7 +247,7 @@ test("F17: saveState sets the mode on the temp file before the rename commit", a
   assert.ok(renameIndex !== -1, "the commit must be a rename");
   assert.ok(tempChmod < renameIndex, "chmod must precede the rename commit");
   assert.equal(operations.some((entry) => entry.op === "chmod" && entry.path.endsWith("state.json")), false);
-  assert.equal((await stat(statePath(home))).mode & 0o777, 0o600);
+  if (process.platform !== "win32") assert.equal((await stat(statePath(home))).mode & 0o777, 0o600);
 });
 
 test("F17: a chmod failure before the commit leaves the old state and reports failure", async (t) => {

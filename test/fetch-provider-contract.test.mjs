@@ -81,7 +81,9 @@ test("source and version helpers classify the shapes they document", () => {
     ["0.2.2-rc.1", RESPONSE_CONTRACT],
     ["0.2.2", RESPONSE_CONTRACT],
     ["0.1.9", null],
-    ["0.3.0", null],
+    ["0.3.0-rc.3", RESPONSE_CONTRACT],
+    ["0.3.0", RESPONSE_CONTRACT],
+    ["0.4.0", null],
     ["not-a-version", null],
   ];
   for (const [version, expected] of cases) {

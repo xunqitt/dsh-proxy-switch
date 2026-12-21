@@ -2,6 +2,10 @@
 
 # 代理开关 · dsh-proxy-switch
 
+> **xunqitt 个人维护版 0.4.5-xunqitt.1** · 基于 lightrivers 0.4.4，适配 DSH 0.3.0-rc.3。更新 HTTP Response 识别，并将管理接口限制为已认证的 owner。保留上游 MIT 许可。下文版本、徽章与 npm 安装说明属于上游，不适用于此分支。
+>
+> 安装或更新个人版：下载本仓库 main 源码，解压到固定目录，用 DSH 插件管理器从该目录安装。更新前先备份个人设置，不要与上游版同时启用。此版本没有发布到 npm。
+
 [![test](https://github.com/lightrivers/dsh-proxy-switch/actions/workflows/test.yml/badge.svg)](https://github.com/lightrivers/dsh-proxy-switch/actions/workflows/test.yml)
 [![npm](https://img.shields.io/npm/v/@lightrivers/dsh-proxy-switch?label=npm)](https://www.npmjs.com/package/@lightrivers/dsh-proxy-switch)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
