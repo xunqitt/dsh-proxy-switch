@@ -2,7 +2,9 @@
 
 # 代理开关 · dsh-proxy-switch
 
-> **xunqitt 个人维护版 0.4.5-xunqitt.1** · 基于 lightrivers 0.4.4，适配 DSH 0.3.0-rc.3。更新 HTTP Response 识别，并将管理接口限制为已认证的 owner。保留上游 MIT 许可。下文版本、徽章与 npm 安装说明属于上游，不适用于此分支。
+> **xunqitt 个人维护版 0.4.5-xunqitt.2** · 基于 lightrivers 0.4.4，适配 DSH 0.3.0-rc.3。更新 HTTP Response 识别，并将管理接口限制为已认证的 owner。保留上游 MIT 许可。下文版本、徽章与 npm 安装说明属于上游，不适用于此分支。
+>
+> Desktop 默认配置下，若选用 dsh-free-search 1.3.7 的 fs-quality-fetch，保留其抓取链与网址校验，利用其内部代理接口临时指定 HTTP 代理。建议清空重复的抓取代理，浏览器降级层需另选 follow 才跟随。遵循 NO_PROXY；环境变量指定代理时不会冒充直连。抓取调用串行，Free Search 的并行搜索也能改写共享代理状态，不保证所有出口一致。升级 Free Search 后请复测。未改搜索引擎或持久化设置。
 >
 > 安装或更新个人版：下载本仓库 main 源码，解压到固定目录，用 DSH 插件管理器从该目录安装。更新前先备份个人设置，不要与上游版同时启用。此版本没有发布到 npm。
 

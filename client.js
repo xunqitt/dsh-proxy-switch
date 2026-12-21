@@ -927,6 +927,7 @@ window.__ModuleLoader__.load({
         if (state !== null) {
           if (mode === 'auto') heroSub = probing ? t.subAutoChecking : reachable === true ? t.subAutoOnline : t.subAutoOffline
           else heroSub = mode === 'forward' ? t.subPinnedForward : t.subPinnedDirect
+          if (state.provider?.id === 'fs-quality-fetch') heroSub += ' · Free Search'
         }
 
         const track = trackOf(state, error, route, probing)
