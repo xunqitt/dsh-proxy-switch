@@ -2,7 +2,7 @@
 
 # 代理开关 · dsh-proxy-switch
 
-> **xunqitt 个人维护版 0.4.5-xunqitt.3** · 基于 lightrivers 0.4.4，适配 DSH 0.3.0-rc.3。更新 HTTP Response 识别，并将管理接口限制为已认证的 owner。保留上游 MIT 许可。下文版本、徽章与 npm 安装说明属于上游，不适用于此分支。
+> **xunqitt 个人维护版 0.4.5-xunqitt.4** · 基于 lightrivers 0.4.4，适配 DSH 0.3.0-rc.3。配置按顺序保存，Windows 文件占用时最多重试五次。更新 HTTP Response 识别，并将管理接口限制为已认证的 owner。保留上游 MIT 许可。下文版本、徽章与 npm 安装说明属于上游，不适用于此分支。
 >
 > 协同模式要求 Free Search 1.3.7-xunqitt.1。对原版 1.3.7 发布包的独立副本执行 git apply free-search-1.3.7.patch（补丁路径按实际位置填写），再从副本安装。通过 AsyncLocalStorage 隔离每次抓取，不覆盖搜索代理。最近选路显示 HTTP Agent 的选择，不代表出口 IP；遵循 NO_PROXY，浏览器降级层有独立设置。缺少兼容接口时保留原抓取器，不改其代理。
 >

@@ -264,3 +264,29 @@ test("F17: a chmod failure before the commit leaves the old state and reports fa
   const disk = JSON.parse(await readFile(statePath(home), "utf8"));
   assert.equal(disk.mode, "direct", "the reported failure must match what is on disk");
 });
+
+test('100 saves serialize and snapshot input at submission', async t => {
+  const home = await mkdtemp(join(tmpdir(), 'dsh-save-'));
+  t.after(() => rm(home, {recursive:true, force:true}));
+  const seen = [], state = {...DEFAULT_STATE};
+  const io = {async rename(a,b){ await rename(a,b); seen.push(JSON.parse(await readFile(b,'utf8')).seq); }};
+  const ids = Array.from({length:100}, (_,i)=>i);
+  await Promise.all(ids.map(i=>{ state.seq=i; return saveState(home,state,{io}); }));
+  assert.deepEqual(seen, ids);
+});
+
+test('Windows lock retries are bounded, preserve old data and release the queue', async t => {
+  const home = await mkdtemp(join(tmpdir(), 'dsh-lock-'));
+  t.after(() => rm(home, {recursive:true, force:true}));
+  let calls=0;
+  const locked=()=>{throw Object.assign(Error('locked'),{code:'EPERM'})};
+  const options={platform:'win32',io:{async rename(a,b){if(++calls<3) locked(); await rename(a,b);}}};
+  await saveState(home,{mode:'direct'},options);
+  assert.equal(calls,3);
+  calls=0; options.io.rename=async()=>{calls++;locked()};
+  await assert.rejects(saveState(home,{mode:'forward'},options),{code:'EPERM'});
+  assert.equal(calls,6);
+  assert.equal(JSON.parse(await readFile(statePath(home),'utf8')).mode,'direct');
+  await saveState(home,{mode:'auto'});
+  assert.equal(JSON.parse(await readFile(statePath(home),'utf8')).mode,'auto');
+});
