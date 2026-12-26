@@ -2,6 +2,8 @@
 
 # Proxy Switch · dsh-proxy-switch
 
+> xunqitt fork 0.4.5-xunqitt.5: no DSH version pin. Optional host peers use `*`. Requires Node.js 20+ and compatible host APIs. The badges and npm instructions below refer to upstream.
+
 [![test](https://github.com/lightrivers/dsh-proxy-switch/actions/workflows/test.yml/badge.svg)](https://github.com/lightrivers/dsh-proxy-switch/actions/workflows/test.yml)
 [![npm](https://img.shields.io/npm/v/@lightrivers/dsh-proxy-switch?label=npm)](https://www.npmjs.com/package/@lightrivers/dsh-proxy-switch)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
